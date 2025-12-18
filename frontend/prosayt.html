@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UzBlog - O'zbekcha Blog Platformasi</title>
+    <link rel="stylesheet" href="prosayt.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-blog"></i>
+                <span>UzBlog</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Bosh Sahifa</a></li>
+                <li><a href="#posts">Maqolalar</a></li>
+                <li><a href="#categories">Kategoriyalar</a></li>
+                <li><a href="#about">Biz Haqimizda</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+                <li><a href="admin.html" class="admin-btn"><i class="fas fa-user-cog"></i> Admin</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">O'zbekcha Blog Dunyosi</h1>
+                <p class="hero-subtitle">Eng so'nggi texnologiyalar, dasturlash, biznes va hayotiy maqolalar</p>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Maqolalarni qidirish...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="total-posts">0</span>
+                        <span class="stat-label">Maqolalar</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="total-authors">0</span>
+                        <span class="stat-label">Mualliflar</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="total-views">0</span>
+                        <span class="stat-label">Ko'rishlar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Posts -->
+        <section class="featured-posts" id="posts">
+            <h2 class="section-title">Tanlangan Maqolalar</h2>
+            <div class="posts-grid" id="posts-container">
+                <!-- Postlar JavaScript orqali yuklanadi -->
+                <div class="loading">Maqolalar yuklanmoqda...</div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" id="categories">
+            <h2 class="section-title">Kategoriyalar</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="dasturlash">
+                    <i class="fas fa-code"></i>
+                    <h3>Dasturlash</h3>
+                    <p>Python, JavaScript, Java</p>
+                </div>
+                <div class="category-card" data-category="texnologiya">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Texnologiya</h3>
+                    <p>AI, Blockchain, IoT</p>
+                </div>
+                <div class="category-card" data-category="biznes">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Biznes</h3>
+                    <p>Startup, Marketing</p>
+                </div>
+                <div class="category-card" data-category="hayot">
+                    <i class="fas fa-heart"></i>
+                    <h3>Hayot</h3>
+                    <p>Motivatsiya, Rivojlanish</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <h2 class="section-title">Biz Haqimizda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>UzBlog - o'zbek tilidagi eng yirik blog platformasi. Biz dasturlash, texnologiya, biznes va shaxsiy rivojlanish mavzularida sifatli kontent yaratamiz.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Kunlik yangilanishlar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Ekspert mualliflar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Bepul kontent</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blog jamoasi">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UzBlog</h3>
+                    <p>O'zbek tilidagi eng yaxshi blog platformasi</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Tez Havolalar</h3>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="#posts">Maqolalar</a></li>
+                        <li><a href="#categories">Kategoriyalar</a></li>
+                        <li><a href="admin.html">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <p><i class="fas fa-envelope"></i> info@uzblog.uz</p>
+                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 UzBlog. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html> 

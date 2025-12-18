@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foydalanuvchi Paneli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Yon panel */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 25px 0;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-profile {
+            text-align: center;
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            color: #7c3aed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .user-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .user-email {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .user-tier {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            padding: 16px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid white;
+        }
+        
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Asosiy kontent */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .topbar {
+            background-color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 10px 15px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: transparent;
+            margin-left: 10px;
+            width: 100%;
+            font-size: 15px;
+            color: #475569;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+        }
+        
+        .notifications {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .welcome-section {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .stat-info h3 {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .recent-activity, .profile-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .profile-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+        
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+        
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #059669;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Responsive dizayn */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 15px 0;
+            }
+            
+            .user-profile {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            
+            .avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                margin: 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px 0;
+            }
+            
+            .menu-item {
+                white-space: nowrap;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Yon panel -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">U</div>
+                <h2 class="user-name" id="userName">Foydalanuvchi</h2>
+                <p class="user-email" id="userEmail">user@example.com</p>
+                <span class="user-tier" id="userTier">Oddiy foydalanuvchi</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Asosiy panel</span>
+                </li>
+                <li class="menu-item" data-tab="profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profilim</span>
+                </li>
+                <li class="menu-item" data-tab="orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Buyurtmalarim</span>
+                </li>
+                <li class="menu-item" data-tab="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Xabarlar</span>
+                </li>
+                <li class="menu-item" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Sozlamalar</span>
+                </li>
+                <li class="menu-item" data-tab="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Yordam</span>
+                </li>
+                <li class="menu-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Chiqish</span>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Asosiy kontent -->
+        <main class="main-content">
+            <!-- Yuqori panel -->
+            <div class="topbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Qidirish...">
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell fa-lg"></i>
+                        <span class="notification-badge" id="notificationCount">3</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kontent maydoni -->
+            <div class="content-area">
+                <!-- Asosiy panel -->
+                <div class="tab-content active" id="dashboard-tab">
+                    <div class="welcome-section">
+                        <h1 class="welcome-title" id="welcomeTitle">Xush kelibsiz!</h1>
+                        <p class="welcome-text">Bugun sizning faollik kuningiz. Hisobingiz bo'yicha so'nggi yangiliklarni bu yerda ko'rishingiz mumkin.</p>
+                        <button class="btn btn-primary" id="upgradeBtn">
+                            <i class="fas fa-star"></i> Hisobingizni yangilang
+                        </button>
+                    </div>
+                    
+                    <!-- Tezkor statistikalar -->
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #dbeafe; color: #3b82f6;">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Faol buyurtmalar</h3>
+                                <div class="stat-value" id="activeOrders">2</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #f0fdf4; color: #10b981;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Bajarilgan buyurtmalar</h3>
+                                <div class="stat-value" id="completedOrders">12</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #fef3c7; color: #f59e0b;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Kutilayotgan xabarlar</h3>
+                                <div class="stat-value" id="pendingMessages">3</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #f3e8ff; color: #8b5cf6;">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ballar</h3>
+                                <div class="stat-value" id="userPoints">850</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- So'nggi faoliyat -->
+                    <div class="recent-activity">
+                        <h2 class="section-title">So'nggi faoliyat</h2>
+                        <ul class="activity-list" id="activityList">
+                            <!-- Faoliyatlar JavaScript orqali qo'shiladi -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Profil tab -->
+                <div class="tab-content" id="profile-tab">
+                    <div class="profile-section">
+                        <h2 class="section-title">Shaxsiy ma'lumotlar</h2>
+                        <form class="profile-form" id="profileForm">
+                            <div class="form-group">
+                                <label for="profileName">To'liq ism</label>
+                                <input type="text" id="profileName" placeholder="Ismingizni kiriting">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileEmail">Email manzil</label>
+                                <input type="email" id="profileEmail" placeholder="email@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profilePhone">Telefon raqam</label>
+                                <input type="tel" id="profilePhone" placeholder="+998 XX XXX XX XX">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileAddress">Manzil</label>
+                                <input type="text" id="profileAddress" placeholder="Yashash manzilingiz">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileBirthday">Tug'ilgan sana</label>
+                                <input type="date" id="profileBirthday">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileGender">Jins</label>
+                                <select id="profileGender">
+                                    <option value="">Tanlang</option>
+                                    <option value="male">Erkak</option>
+                                    <option value="female">Ayol</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Ma'lumotlarni saqlash
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h2 class="section-title">Parolni o'zgartirish</h2>
+                        <form class="profile-form" id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Joriy parol</label>
+                                <input type="password" id="currentPassword" placeholder="Joriy parolingiz">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="newPassword">Yangi parol</label>
+                                <input type="password" id="newPassword" placeholder="Yangi parol">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword">Parolni tasdiqlash</label>
+                                <input type="password" id="confirmPassword" placeholder="Yangi parolni qayta kiriting">
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-key"></i> Parolni yangilash
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Buyurtmalar tab -->
+                <div class="tab-content" id="orders-tab">
+                    <div class="profile-section">
+                        <h2 class="section-title">Mening buyurtmalarim</h2>
+                        <div id="ordersList">
+                            <!-- Buyurtmalar JavaScript orqali qo'shiladi -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Xabarlar tab -->
+                <div class="tab-content" id="messages-tab">
+                    <div class="profile-section">
+                        <h2 class="section-title">Xabarlar <span class="notification-badge">3</span></h2>
+                        <div id="messagesList">
+                            <!-- Xabarlar JavaScript orqali qo'shiladi -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sozlamalar tab -->
+                <div class="tab-content" id="settings-tab">
+                    <div class="profile-section">
+                        <h2 class="section-title">Hisob sozlamalari</h2>
+                        <div class="settings-list">
+                            <!-- Sozlamalar JavaScript orqali qo'shiladi -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Yordam tab -->
+                <div class="tab-content" id="help-tab">
+                    <div class="profile-section">
+                        <h2 class="section-title">Yordam va qo'llanma</h2>
+                        <div id="helpContent">
+                            <!-- Yordam kontenti JavaScript orqali qo'shiladi -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM elementlari
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        const userEmail = document.getElementById('userEmail');
+        const userTier = document.getElementById('userTier');
+        const welcomeTitle = document.getElementById('welcomeTitle');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const upgradeBtn = document.getElementById('upgradeBtn');
+        const profileForm = document.getElementById('profileForm');
+        const passwordForm = document.getElementById('passwordForm');
+        const activeOrders = document.getElementById('activeOrders');
+        const completedOrders = document.getElementById('completedOrders');
+        const pendingMessages = document.getElementById('pendingMessages');
+        const userPoints = document.getElementById('userPoints');
+        const notificationCount = document.getElementById('notificationCount');
+        const activityList = document.getElementById('activityList');
+        const ordersList = document.getElementById('ordersList');
+        const messagesList = document.getElementById('messagesList');
+        
+        // Foydalanuvchi ma'lumotlari
+        let currentUser = {
+            name: "Ali Valiyev",
+            email: "ali.valiyev@example.com",
+            phone: "+998 90 123 45 67",
+            address: "Toshkent sh., Yunusobod tumani",
+            birthday: "1990-05-15",
+            gender: "male",
+            tier: "oddiy",
+            points: 850,
+            activeOrders: 2,
+            completedOrders: 12,
+            pendingMessages: 3
+        };
+        
+        // Faoliyatlar ro'yxati
+        const activities = [
+            { icon: "shopping-cart", text: "Yangi buyurtma berdingiz", time: "2 soat oldin" },
+            { icon: "check-circle", text: "Buyurtmangiz yetkazildi", time: "1 kun oldin" },
+            { icon: "credit-card", text: "To'lov muvaffaqiyatli amalga oshirildi", time: "2 kun oldin" },
+            { icon: "user-plus", text: "Do'stingiz tizimga qo'shildi", time: "3 kun oldin" },
+            { icon: "gift", text: "Bonus ballar qo'shildi", time: "1 hafta oldin" }
+        ];
+        
+        // Buyurtmalar ro'yxati
+        const orders = [
+            { id: "#ORD-001", product: "Smartfon", date: "2023-10-15", status: "yetkazilgan", amount: "1,200,000 so'm" },
+            { id: "#ORD-002", product: "Kitoblar to'plami", date: "2023-10-10", status: "jarayonda", amount: "350,000 so'm" },
+            { id: "#ORD-003", product: "Kiyim-kechak", date: "2023-10-05", status: "bekor qilindi", amount: "450,000 so'm" },
+            { id: "#ORD-004", product: "Elektronika", date: "2023-09-28", status: "yetkazilgan", amount: "2,500,000 so'm" }
+        ];
+        
+        // Xabarlar ro'yxati
+        const messages = [
+            { sender: "Admin", subject: "Yangi yangiliklar", preview: "Hurmatli foydalanuvchi, tizimda yangiliklar qo'shildi...", time: "Bugun", unread: true },
+            { sender: "Do'kon", subject: "Buyurtmangiz yetkazildi", preview: "Sizning buyurtmangiz muvaffaqiyatli yetkazildi...", time: "Kecha", unread: true },
+            { sender: "Texnik yordam", subject: "So'rovingizga javob", preview: "Sizning so'rovingizga javob berish uchun...", time: "2 kun oldin", unread: true },
+            { sender: "Marketing", subject: "Maxsus taklif", preview: "Faqat siz uchun maxsus chegirma...", time: "1 hafta oldin", unread: false }
+        ];
+        
+        // Dastlabki yuklash
+        document.addEventListener('DOMContentLoaded', function() {
+            // Foydalanuvchi ma'lumotlarini yuklash
+            loadUserData();
+            
+            // Faoliyatlar ro'yxatini yuklash
+            loadActivities();
+            
+            // Buyurtmalar ro'yxatini yuklash
+            loadOrders();
+            
+            // Xabarlar ro'yxatini yuklash
+            loadMessages();
+            
+            // Menyu bosish hodisasi
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.id === 'logoutBtn') return;
+                    
+                    // Aktiv menyuni o'zgartirish
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Tab'ni ko'rsatish
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Profil formasi
+            profileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfile();
+            });
+            
+            // Parol formasi
+            passwordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                changePassword();
+            });
+            
+            // Chiqish tugmasi
+            logoutBtn.addEventListener('click', function() {
+                if (confirm("Hisobdan chiqishni istaysizmi?")) {
+                    alert("Siz tizimdan chiqdingiz. Qayta kiring.");
+                    // Bu yerda haqiqiy tizimda login sahifasiga yo'naltiriladi
+                }
+            });
+            
+            // Hisobni yangilash tugmasi
+            upgradeBtn.addEventListener('click', function() {
+                alert("Premium hisobga o'tish sahifasi tez orada qo'shiladi!");
+            });
+        });
+        
+        // Foydalanuvchi ma'lumotlarini yuklash
+        function loadUserData() {
+            // Avatar
+            userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Ism
+            userName.textContent = currentUser.name;
+            welcomeTitle.textContent = `Xush kelibsiz, ${currentUser.name}!`;
+            
+            // Email
+            userEmail.textContent = currentUser.email;
+            
+            // Profil formasi maydonlari
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone;
+            document.getElementById('profileAddress').value = currentUser.address;
+            document.getElementById('profileBirthday').value = currentUser.birthday;
+            document.getElementById('profileGender').value = currentUser.gender;
+            
+            // Foydalanuvchi darajasi
+            userTier.textContent = currentUser.tier === "premium" ? "Premium foydalanuvchi" : "Oddiy foydalanuvchi";
+            
+            // Statistikalar
+            activeOrders.textContent = currentUser.activeOrders;
+            completedOrders.textContent = currentUser.completedOrders;
+            pendingMessages.textContent = currentUser.pendingMessages;
+            userPoints.textContent = currentUser.points;
+            
+            // Xabarlar soni
+            notificationCount.textContent = currentUser.pendingMessages;
+        }
+        
+        // Faoliyatlar ro'yxatini yuklash
+        function loadActivities() {
+            activityList.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const activityItem = document.createElement('li');
+                activityItem.className = 'activity-item';
+                
+                activityItem.innerHTML = `
+                    <div class="activity-icon" style="background-color: #e0f2fe; color: #0ea5e9;">
+                        <i class="fas fa-${activity.icon}"></i>
+                    </div>
+                    <div>
+                        <div>${activity.text}</div>
+                        <div style="color: #64748b; font-size: 14px;">${activity.time}</div>
+                    </div>
+                `;
+                
+                activityList.appendChild(activityItem);
+            });
+        }
+        
+        // Buyurtmalar ro'yxatini yuklash
+        function loadOrders() {
+            ordersList.innerHTML = '';
+            
+            orders.forEach(order => {
+                let statusColor = '';
+                let statusText = '';
+                
+                switch(order.status) {
+                    case 'yetkazilgan':
+                        statusColor = '#10b981';
+                        statusText = 'Yetkazilgan';
+                        break;
+                    case 'jarayonda':
+                        statusColor = '#f59e0b';
+                        statusText = 'Jarayonda';
+                        break;
+                    case 'bekor qilindi':
+                        statusColor = '#ef4444';
+                        statusText = 'Bekor qilindi';
+                        break;
+                }
+                
+                const orderItem = document.createElement('div');
+                orderItem.className = 'activity-item';
+                
+                orderItem.innerHTML = `
+                    <div class="activity-icon" style="background-color: #f3f4f6; color: #4f46e5;">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div><strong>${order.id}</strong> - ${order.product}</div>
+                            <div><strong>${order.amount}</strong></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <div style="color: #64748b; font-size: 14px;">${order.date}</div>
+                            <div style="color: ${statusColor}; font-weight: 600;">${statusText}</div>
+                        </div>
+                    </div>
+                `;
+                
+                ordersList.appendChild(orderItem);
+            });
+            
+            // Ko'proq buyurtmalar tugmasi
+            const moreBtn = document.createElement('button');
+            moreBtn.className = 'btn btn-secondary';
+            moreBtn.style.marginTop = '20px';
+            moreBtn.innerHTML = '<i class="fas fa-list"></i> Barcha buyurtmalarni ko\'rish';
+            moreBtn.addEventListener('click', function() {
+                alert("Barcha buyurtmalar sahifasi tez orada qo'shiladi!");
+            });
+            
+            ordersList.appendChild(moreBtn);
+        }
+        
+        // Xabarlar ro'yxatini yuklash
+        function loadMessages() {
+            messagesList.innerHTML = '';
+            
+            messages.forEach(message => {
+                const messageItem = document.createElement('div');
+                messageItem.className = 'activity-item';
+                if (message.unread) {
+                    messageItem.style.backgroundColor = '#f0f9ff';
+                }
+                
+                messageItem.innerHTML = `
+                    <div class="activity-icon" style="background-color: ${message.unread ? '#3b82f6' : '#f3f4f6'}; color: ${message.unread ? 'white' : '#4f46e5'}">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div><strong>${message.sender}</strong> - ${message.subject}</div>
+                            <div style="color: #64748b; font-size: 14px;">${message.time}</div>
+                        </div>
+                        <div style="color: #64748b; margin-top: 5px;">${message.preview}</div>
+                    </div>
+                `;
+                
+                messagesList.appendChild(messageItem);
+            });
+            
+            // Yangi xabar yozish tugmasi
+            const newMessageBtn = document.createElement('button');
+            newMessageBtn.className = 'btn btn-primary';
+            newMessageBtn.style.marginTop = '20px';
+            newMessageBtn.innerHTML = '<i class="fas fa-plus"></i> Yangi xabar yozish';
+            newMessageBtn.addEventListener('click', function() {
+                alert("Yangi xabar yozish sahifasi tez orada qo'shiladi!");
+            });
+            
+            messagesList.appendChild(newMessageBtn);
+        }
+        
+        // Tab'ni o'zgartirish
+        function switchTab(tabId) {
+            // Barcha tab'larni yashirish
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Tanlangan tab'ni ko'rsatish
+            const activeTab = document.getElementById(`${tabId}-tab`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+        }
+        
+        // Profilni saqlash
+        function saveProfile() {
+            // Yangi ma'lumotlarni olish
+            const newName = document.getElementById('profileName').value;
+            const newEmail = document.getElementById('profileEmail').value;
+            const newPhone = document.getElementById('profilePhone').value;
+            const newAddress = document.getElementById('profileAddress').value;
+            const newBirthday = document.getElementById('profileBirthday').value;
+            const newGender = document.getElementById('profileGender').value;
+            
+            // Ma'lumotlarni yangilash
+            currentUser.name = newName;
+            currentUser.email = newEmail;
+            currentUser.phone = newPhone;
+            currentUser.address = newAddress;
+            currentUser.birthday = newBirthday;
+            currentUser.gender = newGender;
+            
+            // UI ni yangilash
+            loadUserData();
+            
+            // Muvaffaqiyat xabari
+            alert("Ma'lumotlaringiz muvaffaqiyatli saqlandi!");
+        }
+        
+        // Parolni o'zgartirish
+        function changePassword() {
+            const currentPass = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if (!currentPass || !newPass || !confirmPass) {
+                alert("Iltimos, barcha maydonlarni to'ldiring!");
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                alert("Yangi parol va tasdiqlash paroli mos kelmadi!");
+                return;
+            }
+            
+            if (newPass.length < 6) {
+                alert("Parol kamida 6 ta belgidan iborat bo'lishi kerak!");
+                return;
+            }
+            
+            // Parolni yangilash (bu yerda haqiqiy tizimda backendga so'rov yuboriladi)
+            alert("Parolingiz muvaffaqiyatli o'zgartirildi!");
+            
+            // Formalarni tozalash
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+    </script>
+</body
